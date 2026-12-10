@@ -1,0 +1,93 @@
+{
+  "_ghi_chu": "branch: war = chiến sự Nga–Ukraina–châu Âu (mặc định khi không ghi), asia = Đông Á cho kênh Nhật (Nhật, Trung, Đài, Hàn, Triều Tiên), world = tin thế giới chia cho kênh Nhật hoặc Đức. side: ua = Ukraina, eu = châu Âu, intl = quốc tế, ru_indep = Nga độc lập/lưu vong, ru_off = Nga chính thức, jp = Nhật, cn_off = Trung Quốc chính thức, tw = Đài Loan, kr = Hàn Quốc, us = Mỹ, de = Đức. filter: true = chỉ giữ tin khớp từ khóa của nhánh.",
+  "sources": [
+    {"id": "up", "name": "Ukrainska Pravda", "type": "rss", "side": "ua", "url": "https://www.pravda.com.ua/eng/rss/"},
+    {"id": "ukrinform", "name": "Ukrinform", "type": "rss", "side": "ua", "url": "https://www.ukrinform.net/rss/block-lastnews"},
+    {"id": "kyivpost", "name": "Kyiv Post", "type": "rss", "side": "ua", "url": "https://www.kyivpost.com/feed"},
+    {"id": "emp", "name": "Euromaidan Press", "type": "rss", "side": "ua", "url": "https://euromaidanpress.com/feed/"},
+    {"id": "lb", "name": "LB.ua", "type": "rss", "side": "ua", "url": "https://lb.ua/rss/eng/news.xml"},
+    {"id": "eurointeg", "name": "Європейська правда", "type": "rss", "side": "ua", "url": "https://www.eurointegration.com.ua/eng/rss/"},
+    {"id": "svoboda", "name": "Радіо Свобода", "type": "rss", "side": "ua", "url": "https://www.radiosvoboda.org/api/"},
+    {"id": "kyivind", "name": "Kyiv Independent", "type": "rss", "side": "ua", "url": "https://news.google.com/rss/search?q=site:kyivindependent.com+when:2d&hl=en-US&gl=US&ceid=US:en", "gnews": true},
+    {"id": "tg_genstaff", "name": "Генштаб ЗСУ", "type": "telegram", "side": "ua", "channel": "GeneralStaffZSU"},
+    {"id": "tg_airforce", "name": "Повітряні сили", "type": "telegram", "side": "ua", "channel": "kpszsu"},
+    {"id": "tg_deepstate", "name": "DeepState", "type": "telegram", "side": "ua", "channel": "DeepStateUA"},
+    {"id": "tg_sbu", "name": "СБУ", "type": "telegram", "side": "ua", "channel": "SBUkr"},
+    {"id": "tg_comafua", "name": "Командувач ЗСУ", "type": "telegram", "side": "ua", "channel": "ComAFUA"},
+    {"id": "tg_operativ", "name": "Оперативний ЗСУ", "type": "telegram", "side": "ua", "channel": "operativnoZSU"},
+
+    {"id": "bbc", "name": "BBC Europe", "type": "rss", "side": "eu", "filter": true, "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml"},
+    {"id": "guardian", "name": "The Guardian · Ukraine", "type": "rss", "side": "eu", "gnews": true, "url": "https://news.google.com/rss/search?q=site:theguardian.com/world/ukraine+when:2d&hl=en-GB&gl=GB&ceid=GB:en"},
+    {"id": "dw", "name": "DW", "type": "rss", "side": "eu", "filter": true, "url": "https://rss.dw.com/rdf/rss-en-world"},
+    {"id": "france24", "name": "France 24", "type": "rss", "side": "eu", "filter": true, "url": "https://www.france24.com/en/europe/rss"},
+    {"id": "euronews", "name": "Euronews", "type": "rss", "side": "eu", "filter": true, "url": "https://www.euronews.com/rss"},
+    {"id": "spiegel", "name": "Spiegel International", "type": "rss", "side": "eu", "filter": true, "url": "https://www.spiegel.de/international/index.rss"},
+    {"id": "lemonde", "name": "Le Monde", "type": "rss", "side": "eu", "filter": true, "url": "https://www.lemonde.fr/en/rss/une.xml"},
+    {"id": "err", "name": "ERR (Estonia)", "type": "rss", "side": "eu", "filter": true, "url": "https://news.err.ee/rss"},
+    {"id": "lrt", "name": "LRT (Lithuania)", "type": "rss", "side": "eu", "filter": true, "url": "https://www.lrt.lt/en/news-in-english?rss"},
+    {"id": "nfp", "name": "Notes from Poland", "type": "rss", "side": "eu", "filter": true, "url": "https://notesfrompoland.com/feed/"},
+
+    {"id": "navalnews", "name": "Naval News", "type": "rss", "side": "intl", "filter": true, "url": "https://www.navalnews.com/feed/"},
+    {"id": "twz", "name": "The War Zone", "type": "rss", "side": "intl", "filter": true, "url": "https://www.twz.com/feed"},
+    {"id": "breakdef", "name": "Breaking Defense", "type": "rss", "side": "intl", "filter": true, "url": "https://breakingdefense.com/feed/"},
+    {"id": "gn_wire", "name": "Google News · Reuters/AP", "type": "rss", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=(Ukraine+OR+Russia)+(site:reuters.com+OR+site:apnews.com)+when:1d&hl=en-US&gl=US&ceid=US:en"},
+    {"id": "gn_war", "name": "Google News · Ukraine war", "type": "rss", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=Ukraine+Russia+war+when:1d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "meduza", "name": "Meduza", "type": "rss", "side": "ru_indep", "url": "https://meduza.io/rss/en/all"},
+    {"id": "mt", "name": "The Moscow Times", "type": "rss", "side": "ru_indep", "url": "https://www.themoscowtimes.com/rss/news"},
+    {"id": "insider", "name": "The Insider", "type": "rss", "side": "ru_indep", "url": "https://theins.ru/en/feed"},
+    {"id": "novaya", "name": "Novaya Gazeta Europe", "type": "rss", "side": "ru_indep", "url": "https://novayagazeta.eu/feed/rss"},
+
+    {"id": "tass", "name": "TASS", "type": "rss", "side": "ru_off", "url": "https://tass.com/rss/v2.xml"},
+    {"id": "tg_modru", "name": "Минобороны РФ", "type": "telegram", "side": "ru_off", "channel": "mod_russia"},
+
+    {"id": "gn_nhk", "name": "NHKニュース", "type": "rss", "branch": "asia", "side": "jp", "gnews": true, "filter": true, "url": "https://news.google.com/rss/search?q=site:news.web.nhk+when:2d&hl=ja&gl=JP&ceid=JP:ja"},
+    {"id": "asahi", "name": "朝日新聞", "type": "rss", "branch": "asia", "side": "jp", "filter": true, "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf"},
+    {"id": "mainichi", "name": "毎日新聞", "type": "rss", "branch": "asia", "side": "jp", "filter": true, "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss"},
+    {"id": "japantimes", "name": "The Japan Times", "type": "rss", "branch": "asia", "side": "jp", "filter": true, "url": "https://www.japantimes.co.jp/feed/"},
+    {"id": "kantei", "name": "首相官邸", "type": "rss", "branch": "asia", "side": "jp", "url": "https://www.kantei.go.jp/index-jnews.rdf"},
+    {"id": "gn_kyodo", "name": "Kyodo News", "type": "rss", "branch": "asia", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/search?q=site:kyodonews.net+when:2d&hl=en-US&gl=US&ceid=US:en"},
+    {"id": "gn_jpdef", "name": "Google News · 防衛・自衛隊", "type": "rss", "branch": "asia", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/search?q=%E9%98%B2%E8%A1%9B%E7%9C%81+OR+%E8%87%AA%E8%A1%9B%E9%9A%8A+when:2d&hl=ja&gl=JP&ceid=JP:ja"},
+    {"id": "gn_jpsec", "name": "Google News · 尖閣・台湾・北朝鮮", "type": "rss", "branch": "asia", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/search?q=%E5%8C%97%E6%9C%9D%E9%AE%AE+OR+%E5%B0%96%E9%96%A3+OR+%E5%8F%B0%E6%B9%BE%E6%9C%89%E4%BA%8B+when:2d&hl=ja&gl=JP&ceid=JP:ja"},
+    {"id": "gn_cnmil", "name": "Google News · 中国 軍", "type": "rss", "branch": "asia", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD+%E8%BB%8D+when:2d&hl=ja&gl=JP&ceid=JP:ja"},
+
+    {"id": "taipeitimes", "name": "Taipei Times", "type": "rss", "branch": "asia", "side": "tw", "filter": true, "url": "https://www.taipeitimes.com/xml/index.rss"},
+    {"id": "gn_focustw", "name": "Focus Taiwan (CNA)", "type": "rss", "branch": "asia", "side": "tw", "gnews": true, "url": "https://news.google.com/rss/search?q=site:focustaiwan.tw+when:2d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "yonhap", "name": "Yonhap", "type": "rss", "branch": "asia", "side": "kr", "filter": true, "url": "https://en.yna.co.kr/RSS/news.xml"},
+    {"id": "gn_herald", "name": "Korea Herald", "type": "rss", "branch": "asia", "side": "kr", "gnews": true, "filter": true, "url": "https://news.google.com/rss/search?q=site:koreaherald.com+when:2d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "nknews", "name": "NK News", "type": "rss", "branch": "asia", "side": "intl", "url": "https://www.nknews.org/feed/"},
+    {"id": "scmp", "name": "SCMP · China", "type": "rss", "branch": "asia", "side": "intl", "filter": true, "url": "https://www.scmp.com/rss/91/feed"},
+    {"id": "gn_diplomat", "name": "The Diplomat", "type": "rss", "branch": "asia", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=site:thediplomat.com+when:3d&hl=en-US&gl=US&ceid=US:en"},
+    {"id": "gn_jpcn", "name": "Google News · Japan China", "type": "rss", "branch": "asia", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=Japan+China+when:1d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "gn_globaltimes", "name": "Global Times", "type": "rss", "branch": "asia", "side": "cn_off", "gnews": true, "filter": true, "url": "https://news.google.com/rss/search?q=site:globaltimes.cn+when:2d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "w_yahoojp", "name": "Yahoo!ニュース · 国際", "type": "rss", "branch": "world", "side": "jp", "url": "https://news.yahoo.co.jp/rss/topics/world.xml"},
+    {"id": "w_gnja", "name": "Google News · 国際 (JP)", "type": "rss", "branch": "world", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja"},
+    {"id": "w_nikkei", "name": "Nikkei Asia", "type": "rss", "branch": "world", "side": "jp", "gnews": true, "url": "https://news.google.com/rss/search?q=site:asia.nikkei.com+when:2d&hl=en-US&gl=US&ceid=US:en"},
+
+    {"id": "w_tagesschau", "name": "tagesschau", "type": "rss", "branch": "world", "side": "de", "url": "https://www.tagesschau.de/xml/rss2/"},
+    {"id": "w_spiegel", "name": "DER SPIEGEL", "type": "rss", "branch": "world", "side": "de", "url": "https://www.spiegel.de/schlagzeilen/index.rss"},
+    {"id": "w_zdf", "name": "ZDFheute", "type": "rss", "branch": "world", "side": "de", "url": "https://www.zdf.de/rss/zdf/nachrichten"},
+    {"id": "w_faz", "name": "FAZ · Ausland", "type": "rss", "branch": "world", "side": "de", "url": "https://www.faz.net/rss/aktuell/politik/ausland/"},
+    {"id": "w_welt", "name": "WELT · Ausland", "type": "rss", "branch": "world", "side": "de", "url": "https://www.welt.de/feeds/section/politik/ausland.rss"},
+    {"id": "w_ntv", "name": "n-tv · Politik", "type": "rss", "branch": "world", "side": "de", "url": "https://www.n-tv.de/politik/rss"},
+    {"id": "w_gnde", "name": "Google News · Welt (DE)", "type": "rss", "branch": "world", "side": "de", "gnews": true, "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=de&gl=DE&ceid=DE:de"},
+
+    {"id": "w_nyt", "name": "The New York Times · World", "type": "rss", "branch": "world", "side": "us", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"},
+    {"id": "w_wapo", "name": "The Washington Post · World", "type": "rss", "branch": "world", "side": "us", "url": "https://feeds.washingtonpost.com/rss/world"},
+    {"id": "w_npr", "name": "NPR · World", "type": "rss", "branch": "world", "side": "us", "url": "https://feeds.npr.org/1004/rss.xml"},
+    {"id": "w_abc", "name": "ABC News · International", "type": "rss", "branch": "world", "side": "us", "url": "https://abcnews.go.com/abcnews/internationalheadlines"},
+
+    {"id": "w_bbc", "name": "BBC · World", "type": "rss", "branch": "world", "side": "eu", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+    {"id": "w_dw", "name": "DW · World", "type": "rss", "branch": "world", "side": "eu", "url": "https://rss.dw.com/rdf/rss-en-world"},
+    {"id": "w_france24", "name": "France 24", "type": "rss", "branch": "world", "side": "eu", "url": "https://www.france24.com/en/rss"},
+    {"id": "w_sky", "name": "Sky News · World", "type": "rss", "branch": "world", "side": "eu", "url": "https://feeds.skynews.com/feeds/rss/world.xml"},
+
+    {"id": "w_aljazeera", "name": "Al Jazeera", "type": "rss", "branch": "world", "side": "intl", "url": "https://www.aljazeera.com/xml/rss/all.xml"},
+    {"id": "w_reuters", "name": "Google News · Reuters World", "type": "rss", "branch": "world", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=site:reuters.com+world+when:1d&hl=en-US&gl=US&ceid=US:en"},
+    {"id": "w_ap", "name": "Google News · AP World", "type": "rss", "branch": "world", "side": "intl", "gnews": true, "url": "https://news.google.com/rss/search?q=site:apnews.com+world+when:1d&hl=en-US&gl=US&ceid=US:en"}
+  ]
+}

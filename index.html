@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blanche Radar</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #12151d; --panel2: #171b25; --line: #252a37; --text: #e8eaf0; --dim: #8b93a7; --faint: #5d6478;
+    --ua: #4c8dff; --ua2: #ffd23f; --eu: #7aa7ff; --intl: #a0a8bb; --rui: #ff9f43; --ruo: #ff5d5d;
+    --hot: #ff6b3d; --warm: #ffb547; --ok: #3ddc97; --accent: #ffd23f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", "Yu Gothic UI", Meiryo, "Malgun Gothic", system-ui, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  header { padding: 22px 28px 14px; display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.5px; }
+  .sub { color: var(--dim); margin-top: 4px; }
+  .tag { display: inline-block; background: var(--accent); color: #111; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-right: 8px; }
+  .stat { display: flex; gap: 10px; align-items: center; }
+  .pill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; color: var(--dim); font-size: 13px; }
+  .pill b { color: var(--text); }
+  .btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 14px; }
+  .btn:hover { border-color: #3a4152; }
+  .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  .btn.primary:disabled { opacity: .5; cursor: wait; }
+  .bar { padding: 0 28px 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 7px 12px; color: var(--dim); }
+  .seg button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+  .tog { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; cursor: pointer; user-select: none; }
+  .tog input { accent-color: var(--accent); }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; color: var(--text); min-width: 220px; }
+  .chips { padding: 0 28px 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--dim); border-radius: 20px; padding: 3px 10px; font-size: 12.5px; cursor: pointer; }
+  .chip.on { color: #111; background: var(--text); border-color: var(--text); }
+  .chip .n { opacity: .6; margin-left: 4px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; padding: 0 28px 40px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 22px 52px minmax(0, 1fr); gap: 12px; }
+  .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .card.dim { opacity: .55; }
+  .card input[type=checkbox] { margin-top: 16px; accent-color: var(--accent); width: 16px; height: 16px; }
+  .score { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 20px; background: var(--panel2); color: var(--dim); border: 1px solid var(--line); }
+  .score.hot { background: rgba(255,107,61,.14); color: var(--hot); border-color: rgba(255,107,61,.45); }
+  .score.warm { background: rgba(255,181,71,.12); color: var(--warm); border-color: rgba(255,181,71,.4); }
+  .score small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .5px; opacity: .8; margin-top: -10px; }
+  .title { font-size: 16px; font-weight: 650; line-height: 1.35; }
+  .orig { color: var(--faint); font-size: 12.5px; margin-top: 2px; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; color: var(--dim); font-size: 12.5px; }
+  .side { font-size: 11.5px; padding: 1px 7px; border-radius: 5px; border: 1px solid; font-weight: 600; }
+  .side.ua { color: var(--ua2); border-color: rgba(255,210,63,.4); background: rgba(76,141,255,.15); }
+  .side.eu { color: var(--eu); border-color: rgba(122,167,255,.35); }
+  .side.intl { color: var(--intl); border-color: rgba(160,168,187,.35); }
+  .side.ru_indep { color: var(--rui); border-color: rgba(255,159,67,.4); }
+  .side.ru_off { color: var(--ruo); border-color: rgba(255,93,93,.45); }
+  .side.jp { color: #ff8fa3; border-color: rgba(255,143,163,.45); background: rgba(255,143,163,.08); }
+  .side.cn_off { color: var(--ruo); border-color: rgba(255,93,93,.45); }
+  .side.tw { color: #3ddc97; border-color: rgba(61,220,151,.4); }
+  .side.kr { color: #6fc3ff; border-color: rgba(111,195,255,.4); }
+  .side.us { color: #b39dff; border-color: rgba(179,157,255,.4); }
+  .side.de { color: #f0b84a; border-color: rgba(240,184,74,.45); }
+  .fit { font-size: 11.5px; padding: 1px 7px; border-radius: 5px; font-weight: 700; background: var(--panel2); color: var(--dim); }
+  .fit.jp { color: #111; background: #ff8fa3; }
+  .fit.de { color: #111; background: #f0b84a; }
+  .fit.soft { background: var(--panel2); color: var(--dim); font-weight: 600; }
+  .branches { padding: 0 28px 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .branches button { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 9px 16px; color: var(--dim); text-align: left; }
+  .branches button b { display: block; color: var(--text); font-size: 15px; }
+  .branches button small { font-size: 12px; }
+  .branches button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--panel2); }
+  .branches button.on b { color: var(--accent); }
+  .cat { font-size: 11.5px; color: var(--text); background: var(--panel2); border-radius: 5px; padding: 1px 7px; }
+  .new { color: #111; background: var(--ok); font-weight: 700; font-size: 11px; border-radius: 5px; padding: 1px 6px; }
+  .warn { margin-top: 8px; font-size: 12.5px; color: var(--warm); }
+  .more { margin-top: 8px; background: none; border: 0; color: var(--dim); padding: 0; font-size: 12.5px; }
+  .items { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 9px; }
+  .it { display: grid; grid-template-columns: 8px minmax(0,1fr); gap: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; }
+  .dot.ua { background: var(--ua2); } .dot.eu { background: var(--eu); } .dot.intl { background: var(--intl); } .dot.ru_indep { background: var(--rui); } .dot.ru_off { background: var(--ruo); }
+  .dot.jp { background: #ff8fa3; } .dot.cn_off { background: var(--ruo); } .dot.tw { background: #3ddc97; } .dot.kr { background: #6fc3ff; } .dot.us { background: #b39dff; } .dot.de { background: #f0b84a; }
+  .it .src { color: var(--dim); font-size: 12px; }
+  .it .t { font-weight: 550; }
+  .it .s { color: var(--faint); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; white-space: pre-line; }
+  aside { display: flex; flex-direction: column; gap: 14px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 14px; }
+  .box h2 { margin: 0 0 10px; font-size: 15px; }
+  .box p { color: var(--dim); margin: 6px 0 12px; font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .job { margin-top: 12px; padding: 10px 12px; background: var(--panel2); border-radius: 10px; font-size: 13px; color: var(--dim); }
+  .job.err { color: var(--ruo); white-space: pre-wrap; }
+  .spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: s 1s linear infinite; margin-right: 6px; vertical-align: -1px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .files { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; }
+  .file { text-align: left; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+  .file b { display: block; font-size: 12px; color: var(--dim); font-weight: 500; }
+  .srcs { font-size: 12.5px; color: var(--dim); display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; max-height: 300px; overflow: auto; }
+  .srcs .e { color: var(--ruo); }
+  details summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+  .empty { color: var(--dim); padding: 40px; text-align: center; background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: flex-start; justify-content: center; padding: 40px 20px; overflow: auto; z-index: 10; }
+  .modal.on { display: flex; }
+  .sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; max-width: 860px; width: 100%; padding: 26px 32px; position: relative; }
+  .sheet .x { position: absolute; top: 14px; right: 14px; }
+  .hand { position: sticky; top: -40px; margin: -26px -32px 10px; padding: 18px 32px 14px; background: var(--panel); border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; z-index: 2; }
+  .hand .path { font: 12px Consolas, monospace; color: var(--dim); word-break: break-all; margin: 6px 0 10px; }
+  .drag { display: inline-flex; gap: 8px; align-items: center; border: 1px dashed var(--accent); color: var(--accent); background: rgba(255,210,63,.07); border-radius: 9px; padding: 7px 12px; cursor: grab; user-select: none; font-weight: 600; }
+  .drag:active { cursor: grabbing; }
+  .hint { color: var(--faint); font-size: 12px; margin-top: 8px; }
+  .md h2 label { cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+  .md h2 input { accent-color: var(--accent); width: 18px; height: 18px; margin-top: 3px; flex: none; }
+  .md h2 { font-size: 18px; margin: 22px 0 8px; color: var(--accent); }
+  .md h3 { font-size: 15px; margin: 16px 0 6px; }
+  .md ul { padding-left: 20px; margin: 6px 0; }
+  .md li { margin: 3px 0; }
+  .md a { color: var(--eu); word-break: break-all; }
+  .md p { margin: 8px 0; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: #111; padding: 9px 16px; border-radius: 10px; font-weight: 600; display: none; z-index: 20; }
+  .donev { margin: -4px 0 10px 28px; font-size: 13px; line-height: 1.55; }
+  .donev .done.same { color: #f0b84a; }
+  .donev .wip { color: #6fc3ff; }
+  .donev .near { color: var(--dim); }
+  .donev .new { color: #7fd18b; }
+  .donev .slug, .donev .why { color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Blanche Radar</h1>
+    <div class="sub"><span class="tag" id="btag">Ukraina · châu Âu · Nga</span><span id="babout">gom tin cùng sự kiện, chấm điểm làm video, nhờ ChatGPT lên ý tưởng</span></div>
+  </div>
+  <div class="stat">
+    <div class="pill" id="scan">đang tải…</div>
+    <button class="btn" id="refresh">Quét ngay</button>
+  </div>
+</header>
+
+<div class="branches" id="branch"></div>
+<div class="bar">
+  <div class="seg" id="channel"></div>
+  <div class="seg" id="hours">
+    <button data-v="12">12 giờ</button><button data-v="24">24 giờ</button><button data-v="48">48 giờ</button><button data-v="72">3 ngày</button><button data-v="168">7 ngày</button>
+  </div>
+  <label class="tog"><input type="checkbox" id="vi"> Dịch tiếng Việt</label>
+  <label class="tog"><input type="checkbox" id="hideRoutine" checked> Ẩn tin thường nhật</label>
+  <label class="tog"><input type="checkbox" id="hideOff" checked> <span id="offLbl">Ẩn tin ngoài Nga–Ukraina</span></label>
+  <label class="tog"><input type="checkbox" id="multi"> Chỉ sự kiện ≥ 2 nguồn</label>
+  <input type="search" id="q" placeholder="Tìm: Crimea, refinery, Novorossiysk…">
+</div>
+<div class="chips" id="sides"></div>
+<div class="chips" id="cats"></div>
+
+<main>
+  <div class="list" id="list"></div>
+  <aside>
+    <div class="box">
+      <h2>Ý tưởng video</h2>
+      <p id="selInfo"></p>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><span style="color:var(--dim);font-size:13px">Làm cho:</span><div class="seg" id="target"></div></div>
+      <label class="tog" style="margin-bottom:10px"><input type="checkbox" id="web"> Cho ChatGPT tìm web để kiểm (chậm hơn)</label>
+      <div class="row">
+        <button class="btn primary" id="ideas">Nhờ ChatGPT lên ý tưởng</button>
+        <button class="btn" id="toClaude" title="Lưu các sự kiện thành file .md rồi mở một tab Claude mới trong VS Code">Gửi sang Claude ▸</button>
+        <button class="btn" id="saveMd" title="Lưu thành file .md và mở Explorer để kéo vào chat">Lưu .md để kéo</button>
+        <button class="btn" id="copy">Chép cho Claude</button>
+        <button class="btn" id="clear">Bỏ chọn</button>
+      </div>
+      <div id="jobs"></div>
+      <div class="files" id="files"></div>
+      <details style="margin-top:14px"><summary>Nguồn tin</summary><div class="srcs" id="srcs" style="margin-top:8px"></div></details>
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="modal"><div class="sheet"><button class="btn x" id="close">Đóng</button><div class="md" id="md"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const st = JSON.parse(localStorage.getItem('radar') || '{}');
+const S = Object.assign({ branch: 'war', channel: 'jp', wf: 'all', hours: 48, vi: false, hideRoutine: true, hideOff: true, multi: false, sides: [], cats: [] }, st);
+const save = () => localStorage.setItem('radar', JSON.stringify({ ...S, q: undefined }));
+let D = null, selected = new Set(), open = new Set(), tr = {};
+let SIDE_SHORT = { ua: 'UA', eu: 'EU', intl: 'QT', ru_indep: 'Nga độc lập', ru_off: 'Nga chính thức' };
+const BR = () => (D && D.branches && D.branches[S.branch]) || { label: 'Chiến sự', channels: ['jp', 'de'], sides: Object.keys(SIDE_SHORT), angle: '' };
+const brq = () => `branch=${S.branch}&hours=${S.hours}&channel=${S.channel}`;
+
+function ago(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 60) return m + ' phút trước';
+  const h = Math.round(m / 60);
+  return h < 48 ? h + ' giờ trước' : Math.round(h / 24) + ' ngày trước';
+}
+const hhmm = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); }
+
+async function load() {
+  const r = await fetch(`/api/stories?${brq()}`);
+  D = await r.json();
+  if (D.sideShort) SIDE_SHORT = D.sideShort;
+  if (D.branch && D.branch !== S.branch) S.branch = D.branch;
+  if (!BR().channels.includes(S.channel)) { S.channel = BR().channels[0]; save(); }
+  renderTop(); render();
+}
+
+function filtered() {
+  const q = $('#q').value.trim().toLowerCase();
+  return D.stories.filter((s) => {
+    if (S.hideRoutine && s.routine) return false;
+    if (S.hideOff && s.offtopic) return false;
+    if (S.multi && s.sources.length < 2) return false;
+    if (S.branch === 'world' && S.wf !== 'all' && !(s.suggest === S.wf || (s.fitCh && s.fitCh[S.wf] >= 50))) return false;
+    if (S.sides.length && !S.sides.some((x) => s.sides.includes(x))) return false;
+    if (S.cats.length && !S.cats.some((c) => s.cats.includes(c))) return false;
+    if (q && !(s.title + ' ' + s.items.map((i) => i.title).join(' ') + ' ' + s.keys.join(' ') + ' ' + (tr[s.title] || '')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function renderTop() {
+  const s = D.status;
+  const ok = D.sources.filter((x) => !x.error).length;
+  const next = s.last ? Math.max(0, Math.round((s.last + s.every * 60e3 - Date.now()) / 60000)) : '—';
+  $('#scan').innerHTML = s.running ? '<span class="spin"></span>đang quét…'
+    : `Quét lúc <b>${s.last ? new Date(s.last).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '—'}</b> · <b>${ok}/${D.sources.length}</b> nguồn · lượt sau ${next} phút`;
+  const B = BR();
+  $('#branch').innerHTML = Object.entries(D.branches || {}).map(([k, v]) => `<button data-br="${k}" class="${S.branch === k ? 'on' : ''}"><b>${esc(v.label)}</b><small>${esc(v.tag)} · ${v.sources} nguồn</small></button>`).join('');
+  $('#btag').textContent = B.tag || ''; $('#babout').textContent = B.about || '';
+  $('#offLbl').textContent = B.off || 'Ẩn tin ngoài lề';
+  $('#q').placeholder = B.q || 'Tìm…';
+  document.title = 'Blanche Radar · ' + B.label;
+  $('#target').innerHTML = chBtns('tg', S.channel);
+  // nhánh thế giới: nút kênh ở thanh trên là bộ lọc "hợp kênh"; nhánh khác: chọn kênh để báo trùng video
+  $('#channel').innerHTML = S.branch === 'world'
+    ? [['all', 'Tất cả'], ['jp', '→ ' + D.channels.jp.label], ['de', '→ ' + D.channels.de.label]].map(([k, l]) => `<button data-wf="${k}" class="${S.wf === k ? 'on' : ''}">${esc(l)}</button>`).join('')
+    : B.channels.map((k) => `<button data-v="${k}" class="${S.channel === k ? 'on' : ''}">${esc(D.channels[k].label)}</button>`).join('');
+  document.querySelectorAll('#hours button').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === S.hours));
+  const sideN = {}, catN = {};
+  for (const x of D.stories) { x.sides.forEach((v) => sideN[v] = (sideN[v] || 0) + 1); x.cats.forEach((v) => catN[v] = (catN[v] || 0) + 1); }
+  $('#sides').innerHTML = '<span class="chip" style="cursor:default;border:0;background:none">Có nguồn:</span>' + B.sides.map((k) =>
+    `<span class="chip ${S.sides.includes(k) ? 'on' : ''}" data-side="${k}">${SIDE_SHORT[k]}<span class="n">${sideN[k] || 0}</span></span>`).join('');
+  $('#cats').innerHTML = '<span class="chip" style="cursor:default;border:0;background:none">Chủ đề:</span>' + Object.entries(D.cats).filter(([k]) => catN[k] || S.cats.includes(k)).sort((a, b) => (catN[b[0]] || 0) - (catN[a[0]] || 0)).map(([k, v]) =>
+    `<span class="chip ${S.cats.includes(k) ? 'on' : ''}" data-cat="${k}">${esc(v.vi)}<span class="n">${catN[k] || 0}</span></span>`).join('');
+  $('#srcs').innerHTML = D.sources.map((x) => `<span>${esc(x.name)} <span class="side ${x.side}" style="font-size:10px">${SIDE_SHORT[x.side]}</span></span><span class="${x.error ? 'e' : ''}">${x.error ? esc(x.error) : (x.count ?? '…') + ' tin'}</span>`).join('');
+}
+
+function render() {
+  const list = filtered().slice(0, 150);
+  if (!list.length) { $('#list').innerHTML = `<div class="empty">${D.status.running ? 'Đang quét lần đầu, đợi vài giây…' : 'Không có sự kiện nào khớp bộ lọc.'}</div>`; updSel(); return; }
+  const T = (t) => (S.vi && tr[t]) || t;
+  $('#list').innerHTML = list.map((s) => {
+    const cls = s.score >= 55 ? 'hot' : s.score >= 40 ? 'warm' : '';
+    const isNew = Date.now() - s.first < 90 * 60e3;
+    const cats = [...new Set(s.cats)].slice(0, 4).map((c) => `<span class="cat">${esc(D.cats[c]?.vi || c)}</span>`).join('');
+    const items = open.has(s.id) ? `<div class="items">${s.items.map((i) => `
+      <div class="it"><span class="dot ${i.side}"></span><div>
+        <div class="src">${esc(i.name)} · ${hhmm(i.t)}</div>
+        <a class="t" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(T(i.title))}</a>
+        ${S.vi && tr[i.title] ? `<div class="orig">${esc(i.title)}</div>` : ''}
+        ${i.summary && i.summary !== i.title ? `<div class="s">${esc(i.summary)}</div>` : ''}
+      </div></div>`).join('')}</div>` : '';
+    return `<div class="card ${selected.has(s.id) ? 'sel' : ''} ${s.routine || s.offtopic ? 'dim' : ''}" data-id="${s.id}">
+      <input type="checkbox" ${selected.has(s.id) ? 'checked' : ''} data-sel="${s.id}">
+      <div class="score ${cls}">${s.score}<small>ĐIỂM</small></div>
+      <div>
+        <a class="title" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(T(s.title))}</a>
+        ${S.vi && tr[s.title] ? `<div class="orig">${esc(s.title)}</div>` : ''}
+        <div class="meta">
+          ${isNew ? '<span class="new">MỚI</span>' : ''}
+          <span>${s.count} tin · ${s.sources.length} nguồn · ${ago(s.latest)}</span>
+          ${fitBadge(s)}
+          ${s.sides.map((x) => `<span class="side ${x}">${SIDE_SHORT[x] || x}</span>`).join('')}
+          ${cats}
+        </div>
+        ${s.dupes.length ? `<div class="warn">⚠ Giống video đã làm: ${s.dupes.map((d) => esc(d.slug) + ' (' + esc(d.date) + (S.branch === 'world' && d.channel ? ', ' + esc(D.channels[d.channel]?.label || d.channel) : '') + ')').join(', ')}</div>` : ''}
+        <button class="more" data-open="${s.id}">${open.has(s.id) ? 'Thu gọn ▴' : `Xem ${s.count} tin: ${esc(s.sources.slice(0, 4).join(', '))}${s.sources.length > 4 ? '…' : ''} ▾`}</button>
+        ${items}
+      </div>
+    </div>`;
+  }).join('');
+  updSel();
+  if (S.vi) translateVisible(list);
+}
+
+// nhãn hợp kênh: Đông Á = mức nhắc tới Nhật; thế giới = kênh gợi ý + điểm hai kênh
+function fitBadge(s) {
+  if (!s.fitCh) return '';
+  if (S.branch === 'asia') return s.fitCh.jp >= 60 ? `<span class="fit jp" title="Mức tin nhắc tới Nhật">Liên quan Nhật ${s.fitCh.jp}%</span>` : `<span class="fit soft" title="Mức tin nhắc tới Nhật">Nhật ${s.fitCh.jp}%</span>`;
+  const t = `Hợp kênh Nhật ${s.fitCh.jp}% · kênh Đức ${s.fitCh.de}%`;
+  return s.suggest ? `<span class="fit ${s.suggest}" title="${t}">→ ${s.suggest === 'jp' ? 'Kênh Nhật' : 'Kênh Đức'} ${s.fitCh[s.suggest]}%</span>` : `<span class="fit soft" title="${t}">Tin chung</span>`;
+}
+
+async function translateVisible(list) {
+  const texts = [];
+  for (const s of list.slice(0, 80)) { texts.push(s.title); if (open.has(s.id)) s.items.forEach((i) => texts.push(i.title)); }
+  const need = texts.filter((t) => !(t in tr));
+  if (!need.length) return;
+  const r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texts: need }) });
+  Object.assign(tr, await r.json());
+  if (need.some((t) => t in tr)) render();
+}
+
+function updSel() {
+  const n = [...selected].filter((id) => D.stories.some((s) => s.id === id)).length;
+  $('#selInfo').textContent = n ? `Đã chọn ${n} sự kiện.` : `Chưa chọn sự kiện nào: sẽ dùng 12 sự kiện điểm cao nhất của nhánh ${BR().label}${S.branch === 'world' ? ' hợp ' + (D.channels[S.channel]?.label || '') : ''} (bỏ tin ngoài lề). Tích ô bên trái thẻ để tự chọn.`;
+}
+
+// ---------- ý tưởng
+async function loadIdeas() {
+  const r = await (await fetch('/api/ideas')).json();
+  const run = r.jobs.filter((j) => j.state === 'running');
+  $('#jobs').innerHTML = r.jobs.slice(-3).reverse().map((j) => j.state === 'running'
+    ? `<div class="job"><span class="spin"></span>ChatGPT đang viết ý tưởng cho ${j.count} sự kiện${j.web ? ', có tìm web' : ''}… ${Math.round((Date.now() - j.started) / 1000)} giây</div>`
+    : j.state === 'error' ? `<div class="job err">Lỗi: ${esc(j.error || '')}</div>` : '').join('');
+  $('#ideas').disabled = run.length > 0;
+  for (const f of r.files) ideaFiles[f.name] = f.path;
+  const mine = r.files.filter((f) => (f.branch || 'war') === S.branch);
+  $('#files').innerHTML = mine.map((f) => `<button class="file" data-file="${esc(f.name)}"><b>${esc(f.name.replace('.md', '').replace(/^(\d{4})-(\d\d)-(\d\d)-(\d\d)-(\d\d)-(?:(?:asia|world)-)?(\w+)$/, (m, y, mo, dd, hh, mi, ch) => `${dd}/${mo} ${hh}:${mi} · ${D?.channels?.[ch]?.label || ch}`))}</b>${esc(f.first || '(mở để xem)')}</button>`).join('')
+    || `<div class="hint">Chưa có file ý tưởng nào của nhánh ${esc(BR().label)}.</div>`;
+  if (run.length) setTimeout(loadIdeas, 3000);
+  const justDone = r.jobs.find((j) => j.state === 'done' && j.ended && Date.now() - j.ended < 4000);
+  if (justDone && loadIdeas.lastOpened !== justDone.name) { loadIdeas.lastOpened = justDone.name; showIdea(justDone.name); }
+}
+
+const ideaFiles = {};
+let cur = null;
+const chOf = (name) => (name.match(/-(\w+?)(?:-tin)?\.md$/) || [])[1] || S.channel;
+const brOfFile = (name) => (name.match(/^\d{4}(?:-\d\d){4}-(asia|world)-/) || [])[1] || 'war';
+const angleOf = (b) => { const a = D?.branches?.[b]?.angle; return a ? ' ' + a : ''; };
+const fileUrl = (p) => 'file:///' + p.replace(/\\/g, '/').split('/').map((x, i) => i === 0 ? x : encodeURIComponent(x)).join('/');
+async function openClaude(prompt, channel) {
+  const ch = D.channels[channel];
+  try {
+    const r = await post('/api/claude', { prompt, channel });
+    if (r.error) throw new Error(r.error);
+    toast(`Đang mở tab Claude mới trong ${r.editor || 'trình soạn thảo'} · ${ch.label}`);
+  } catch {
+    const a = document.createElement('a');
+    a.href = `${D.editor?.protocol || 'vscode'}://anthropic.claude-code/open?prompt=` + encodeURIComponent(prompt);
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Đang mở tab Claude mới…');
+  }
+}
+const chBtns = (id, val, br = S.branch) => ((D.branches?.[br]?.channels) || Object.keys(D.channels)).map((k) => `<button data-${id}="${k}" class="${val === k ? 'on' : ''}">${esc(D.channels[k].label)}</button>`).join('');
+const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }).then((r) => r.json());
+const chName = (ch) => ch.folder ? `${ch.label} (${ch.folder})` : ch.label;
+function ideaPrompt(nums) {
+  const src = D.channels[chOf(cur.name)] || D.channels.jp;
+  const ch = D.channels[cur.target] || src;
+  const adapt = ch !== src ? ` Bản ý tưởng này viết cho ${src.label}: chỉ lấy tin và dữ kiện, còn tiêu đề (${ch.lang}), góc kể và cách mở đầu thì làm lại theo phong cách ${ch.label}, kiểm trùng với video đã làm của kênh này.` : '';
+  const which = nums.length === 1 ? `ý tưởng số ${nums[0]}`
+    : nums.length ? `các ý tưởng số ${nums.join(', ')} (so sánh rồi chọn cái mạnh nhất; ngang nhau thì hỏi tôi)`
+    : '5 ý tưởng trong đó (chọn cái mạnh nhất; ngang nhau thì hỏi tôi)';
+  return `Đọc file ${cur.path}: ý tưởng video do Blanche Radar (nhánh ${D.branches?.[cur.branch]?.label || 'Chiến sự'}) và ChatGPT đề xuất (là ý kiến cần kiểm, chưa phải dữ kiện đã kiểm). Làm video mới cho ${chName(ch)} từ ${which}: kiểm trùng với video đã làm, ${ch.folder ? 'kiểm chứng dữ kiện theo quy trình của dự án, lập facts.md rồi viết kịch bản' : 'kiểm chứng dữ kiện kèm nguồn rồi viết kịch bản'}.${adapt}${angleOf(cur.branch)}`;
+}
+const checkedIdeas = () => [...document.querySelectorAll('#md [data-idea]:checked')].map((x) => Number(x.dataset.idea));
+
+function md(src) {
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  let html = '', inList = false;
+  for (const line of src.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+    const li = line.match(/^\s*[-*]\s+(.*)/);
+    if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inl(li[1])}</li>`; continue; }
+    if (inList) { html += '</ul>'; inList = false; }
+    const h = line.match(/^(#{1,4})\s+(.*)/);
+    const num = h && h[1].length === 2 && (h[2].match(/^(\d+)\./) || [])[1];
+    if (num) html += `<h2><label><input type="checkbox" data-idea="${num}"><span>${inl(h[2])}</span></label></h2>`;
+    else if (h) html += `<h${Math.min(3, h[1].length + 1)}>${inl(h[2])}</h${Math.min(3, h[1].length + 1)}>`;
+    else if (line.trim()) html += `<p>${inl(line)}</p>`;
+  }
+  return html + (inList ? '</ul>' : '');
+}
+// ghi dưới mỗi ý tưởng: đã làm / đang làm ở video nào của kênh nào
+async function markDone(name) {
+  if (!D?.hasDone) return; // chưa khai thư mục video thì không có gì để so
+  let res = {};
+  try { res = await (await fetch('/api/ideas-done/' + encodeURIComponent(name))).json(); } catch { return; }
+  if (cur?.name !== name) return;
+  for (const box of document.querySelectorAll('#md [data-idea]')) {
+    const list = res[box.dataset.idea] || [];
+    const h2 = box.closest('h2');
+    const div = document.createElement('div');
+    div.className = 'donev';
+    div.innerHTML = list.length ? list.map((v) => {
+      const st = v.status === 'done' ? (v.level === 'same' ? '✅ Đã làm' : '≈ Gần giống') : '🛠 Đang làm';
+      const ch = D.channels[v.channel]?.label || v.label;
+      return `<div class="${v.status} ${v.level}"><b>${st}</b> · ${esc(ch)} · <b>video ${v.num}</b> <span class="slug">${esc(v.slug)}</span> — ${esc(v.title.length > 110 ? v.title.slice(0, 110) + '…' : v.title)} <span class="why">(chung: ${esc((v.core.length ? v.core : v.hits).slice(0, 3).join(', '))})</span></div>`;
+    }).join('') : '<div class="new">🆕 Chưa làm ở kênh nào</div>';
+    h2.after(div);
+  }
+}
+async function showIdea(name) {
+  const txt = await (await fetch('/api/ideas/' + encodeURIComponent(name))).text();
+  if (!ideaFiles[name]) await loadIdeas();
+  cur = { name, path: ideaFiles[name] || name, target: chOf(name), branch: brOfFile(name) };
+  $('#md').innerHTML = `<div class="hand">
+      <span class="drag" draggable="true" id="drag">📄 ${esc(name)}<span style="font-weight:400;opacity:.8">· kéo vào chat</span></span>
+      <div class="path">${esc(cur.path)}</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><span style="color:var(--dim);font-size:13px">Làm cho:</span><div class="seg" id="ideaTarget">${chBtns('it', cur.target, cur.branch)}</div></div>
+      <div class="row">
+        <button class="btn primary" id="sendIdea">Gửi sang Claude (tab mới) ▸</button>
+        <button class="btn" id="revealIdea">Mở thư mục</button>
+        <button class="btn" id="copyPath">Chép đường dẫn</button>
+        <button class="btn" id="copyIdeaPrompt">Chép lời nhắc</button>
+      </div>
+      <div class="hint">Tích ô ở ý tưởng muốn làm (không tích = để Claude tự chọn trong 5 ý tưởng). Kéo file vào chat Claude trong VS Code: giữ <b>Shift</b> khi thả. Nếu kéo từ trình duyệt không ăn, bấm "Mở thư mục" rồi kéo file từ Explorer.</div>
+    </div>` + md(txt);
+  $('#modal').classList.add('on');
+  markDone(name);
+  $('#drag').addEventListener('dragstart', (e) => {
+    e.dataTransfer.setData('text/uri-list', fileUrl(cur.path));
+    e.dataTransfer.setData('text/plain', cur.path);
+    e.dataTransfer.setData('DownloadURL', `text/markdown:${cur.name}:${location.origin}/api/ideas/${encodeURIComponent(cur.name)}`);
+  });
+  $('#ideaTarget').onclick = (e) => { const b = e.target.closest('[data-it]'); if (!b) return; cur.target = b.dataset.it; $('#ideaTarget').innerHTML = chBtns('it', cur.target, cur.branch); };
+  $('#sendIdea').onclick = () => openClaude(ideaPrompt(checkedIdeas()), cur.target);
+  $('#revealIdea').onclick = () => post('/api/reveal', { name: cur.name }).then(() => toast('Đã mở Explorer, file được chọn sẵn.'));
+  $('#copyPath').onclick = () => navigator.clipboard.writeText(cur.path).then(() => toast('Đã chép đường dẫn.'));
+  $('#copyIdeaPrompt').onclick = () => navigator.clipboard.writeText(ideaPrompt(checkedIdeas())).then(() => toast('Đã chép lời nhắc, dán vào chat Claude.'));
+}
+
+// ---------- sự kiện giao diện
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-open],[data-side],[data-cat],[data-file],[data-tg],[data-br],[data-wf],#channel button,#hours button');
+  if (!t) return;
+  if (t.dataset.open) { open.has(t.dataset.open) ? open.delete(t.dataset.open) : open.add(t.dataset.open); render(); }
+  else if (t.dataset.side) { S.sides = S.sides.includes(t.dataset.side) ? S.sides.filter((x) => x !== t.dataset.side) : [...S.sides, t.dataset.side]; save(); renderTop(); render(); }
+  else if (t.dataset.cat) { S.cats = S.cats.includes(t.dataset.cat) ? S.cats.filter((x) => x !== t.dataset.cat) : [...S.cats, t.dataset.cat]; save(); renderTop(); render(); }
+  else if (t.dataset.file) showIdea(t.dataset.file);
+  else if (t.dataset.br) { if (t.dataset.br === S.branch) return; S.branch = t.dataset.br; S.sides = []; S.cats = []; selected.clear(); open.clear(); save(); D.stories = []; $('#list').innerHTML = '<div class="empty">Đang tải…</div>'; await load(); loadIdeas(); }
+  else if (t.dataset.wf) { S.wf = t.dataset.wf; if (S.wf !== 'all') S.channel = S.wf; save(); renderTop(); render(); }
+  else if (t.dataset.tg) { S.channel = t.dataset.tg; save(); load(); }
+  else if (t.parentElement.id === 'channel') { S.channel = t.dataset.v; save(); load(); }
+  else if (t.parentElement.id === 'hours') { S.hours = Number(t.dataset.v); save(); load(); }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.sel) { const id = e.target.dataset.sel; e.target.checked ? selected.add(id) : selected.delete(id); e.target.closest('.card').classList.toggle('sel', e.target.checked); updSel(); }
+});
+for (const k of ['vi', 'hideRoutine', 'hideOff', 'multi']) {
+  $('#' + k).checked = S[k];
+  $('#' + k).addEventListener('change', (e) => { S[k] = e.target.checked; save(); render(); });
+}
+$('#q').addEventListener('input', () => render());
+$('#refresh').onclick = async () => { await post('/api/refresh'); toast('Đang quét lại…'); setTimeout(load, 1200); setTimeout(load, 9000); };
+$('#clear').onclick = () => { selected.clear(); render(); };
+$('#ideas').onclick = async () => {
+  const r = await fetch('/api/ideas', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids: [...selected], channel: S.channel, hours: S.hours, branch: S.branch, web: $('#web').checked }) });
+  const j = await r.json();
+  if (j.error) return toast(j.error);
+  toast('Đã giao cho ChatGPT, thường mất 1–3 phút.');
+  loadIdeas();
+};
+$('#copy').onclick = async () => {
+  const txt = await (await fetch(`/api/digest?${brq()}&ids=${[...selected].join(',')}`)).text();
+  const ch = D.channels[S.channel];
+  const prompt = `Lên ý tưởng video cho ${ch.label} từ các sự kiện sau (gom bởi Blanche Radar, nhánh ${BR().label}). Kiểm tra trùng với video đã làm, đề xuất góc, tiêu đề ${ch.lang}, dữ kiện cần kiểm.${angleOf(S.branch)}\n\n${txt}`;
+  await navigator.clipboard.writeText(prompt);
+  toast(`Đã chép ${txt.split(/\n\n/).length} sự kiện, dán vào phiên Claude.`);
+};
+async function handoff() {
+  const r = await post('/api/handoff', { ids: [...selected], channel: S.channel, hours: S.hours, branch: S.branch });
+  if (r.error) { toast(r.error); return null; }
+  return r;
+}
+$('#toClaude').onclick = async () => {
+  const r = await handoff(); if (!r) return;
+  const ch = D.channels[S.channel];
+  openClaude(`Đọc file ${r.path}: ${r.count} sự kiện tin tức Blanche Radar (nhánh ${BR().label}) vừa gom (điểm trong ngoặc vuông là điểm sơ bộ). Lên ý tưởng video cho ${chName(ch)}: kiểm trùng với video đã làm, đề xuất góc và tiêu đề ${ch.lang}, nêu dữ kiện cần kiểm.${angleOf(S.branch)} Đề xuất xong thì chờ tôi chọn.`, S.channel);
+};
+$('#saveMd').onclick = async () => {
+  const r = await handoff(); if (!r) return;
+  await post('/api/reveal', { name: r.name });
+  toast(`Đã lưu ${r.count} sự kiện thành ${r.name}, Explorer đang mở: kéo file vào chat (giữ Shift).`);
+};
+$('#close').onclick = () => $('#modal').classList.remove('on');
+$('#modal').onclick = (e) => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#modal').classList.remove('on'); });
+
+load(); loadIdeas();
+setInterval(load, 60e3);
+</script>
+</body>
+</html>

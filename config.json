@@ -1,0 +1,13 @@
+{
+  "port": 4710,
+  "refreshMinutes": 20,
+  "keepDays": 7,
+  "translateTo": "vi",
+  "done": [],
+  "channels": {
+    "jp": { "label": "Kênh Nhật", "lang": "tiếng Nhật", "audience": "người Nhật" },
+    "de": { "label": "Kênh Đức", "lang": "tiếng Đức", "audience": "người Đức" }
+  },
+  "angles": {},
+  "editor": { "name": "VS Code", "protocol": "vscode" }
+}

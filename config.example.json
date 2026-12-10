@@ -1,0 +1,20 @@
+{
+  "browser": {
+    "exe": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "args": ["--profile-directory=Default"]
+  },
+  "done": [
+    { "channel": "jp", "label": "Kênh Nhật", "dir": "D:/videos-nhat" },
+    { "channel": "de", "label": "Kênh Đức", "git": "D:/videos-duc" }
+  ],
+  "channels": {
+    "jp": { "label": "Tên kênh Nhật của bạn", "folder": "D:/videos-nhat" },
+    "de": { "label": "Tên kênh Đức của bạn", "folder": "D:/videos-duc" }
+  },
+  "angles": {
+    "war": "nêu đủ lập trường các phía"
+  },
+  "ideaRules": { "asia": ["Ưu tiên chuyện về biển đảo và công nghệ."] },
+  "ideaFields": { "asia": ["**Bản đồ cần vẽ:** một câu"] },
+  "slugHints": { "ten-thu-muc-video": ["taiwan"] }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "blanche-news-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar tin tức chạy trên máy: quét RSS, Telegram công khai và Google News, gom tin cùng sự kiện, chấm điểm làm video YouTube",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:nongducmanhbc/blanche-news-radar",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "refresh": "node radar.mjs refresh",
+    "digest": "node radar.mjs digest",
+    "test": "node --test"
+  }
+}
