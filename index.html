@@ -135,6 +135,7 @@
   </div>
   <div class="stat">
     <div class="pill" id="scan">đang tải…</div>
+    <button class="btn" id="phone">Điện thoại</button>
     <button class="btn" id="refresh">Quét ngay</button>
   </div>
 </header>
@@ -478,6 +479,21 @@ $('#saveMd').onclick = async () => {
   const r = await handoff(); if (!r) return;
   await post('/api/reveal', { name: r.name });
   toast(`Đã lưu ${r.count} sự kiện thành ${r.name}, Explorer đang mở: kéo file vào chat (giữ Shift).`);
+};
+// bản điện thoại: link, mã QR và mã "video đã làm"
+$('#phone').onclick = async () => {
+  const r = await (await fetch('/api/phone')).json();
+  cur = null;
+  $('#md').innerHTML = `<h2>Blanche Radar trên điện thoại</h2>
+    <p>Quét mã này bằng máy ảnh điện thoại, hoặc mở link: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>
+    <img src="/app-qr.png" width="200" height="200" alt="Mã QR mở bản điện thoại" style="border-radius:12px">
+    <p><b>Cài như một app:</b> Android (Chrome) bấm ⋮ → Thêm vào màn hình chính. iPhone (Safari) bấm nút Chia sẻ → Thêm vào MH chính.</p>
+    <p>GitHub tự quét tin cho bản điện thoại, nên không cần bật máy tính này.</p>
+    <h3>Báo "giống video đã làm" trên điện thoại</h3>
+    ${r.count ? `<p>Chép mã (${r.count} video), gửi cho chính mình qua Zalo, rồi dán vào app ở nút lọc ≡. Trang điện thoại là trang công khai nên không chứa sẵn danh sách này.</p><button class="btn primary" id="copyDone">Chép mã</button>`
+      : '<p>Máy này chưa khai thư mục video (mục <b>done</b> trong config.local.json) nên chưa có danh sách.</p>'}`;
+  $('#modal').classList.add('on');
+  if (r.count) $('#copyDone').onclick = () => navigator.clipboard.writeText(r.code).then(() => toast('Đã chép mã, gửi sang điện thoại rồi dán vào app.'));
 };
 $('#close').onclick = () => $('#modal').classList.remove('on');
 $('#modal').onclick = (e) => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); };

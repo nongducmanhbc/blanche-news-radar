@@ -1,22 +1,55 @@
 # Blanche Radar
 
-Radar tin tức chạy ngay trên máy bạn, dành cho người làm video YouTube về thời sự. Radar quét hơn 70 nguồn (báo, Telegram công khai, Google News), gom các bài cùng một sự kiện và chấm điểm "đáng làm video".
+Radar tin tức cho máy tính và điện thoại, dành cho người làm video YouTube về thời sự. Radar quét hơn 70 nguồn (báo, Telegram công khai, Google News), gom các bài cùng một sự kiện và chấm điểm "đáng làm video".
 
-Miễn phí, mã nguồn mở, không cần tài khoản, không cần cài thêm gói nào ngoài Node.js.
+Miễn phí, mã nguồn mở, không cần tài khoản.
 
-> **English:** Blanche Radar is a local, dependency-free news radar for YouTube creators. It scans 70+ RSS, public Telegram and Google News sources, clusters articles about the same event and scores them as video topics. The interface is in Vietnamese. Install Node.js 20+, download the repo, then run `start.cmd` (Windows) or `sh start.sh` (macOS/Linux) and open http://127.0.0.1:4710. MIT license.
+> **English:** Blanche Radar is a local, dependency-free news radar for YouTube creators. It scans 70+ RSS, public Telegram and Google News sources, clusters articles about the same event and scores them as video topics. The interface is in Vietnamese. On a phone, open https://nongducmanhbc.github.io/blanche-news-radar/ (an installable web app, rebuilt on a schedule by GitHub Actions). On a computer, download the repo, then run `start.cmd` (Windows, fetches Node.js by itself) or `sh start.sh` (macOS/Linux, needs Node.js 20+) and open http://127.0.0.1:4710. MIT license.
 
 ![Giao diện Blanche Radar](docs/screenshot.png)
 
-## Cài đặt
+## Chọn bản nào
 
-1. **Cài Node.js** bản 20 trở lên: vào https://nodejs.org, tải bản LTS, bấm Next đến hết.
-2. **Tải Blanche Radar:** vào [trang tải bản mới nhất](https://github.com/nongducmanhbc/blanche-news-radar/releases/latest), bấm **Source code (zip)**, rồi giải nén ra một thư mục.
-3. **Mở:**
-   - **Windows:** bấm đúp `start.cmd`. Nếu Windows hiện "Windows protected your PC", bấm **More info → Run anyway**.
-   - **macOS / Linux:** mở Terminal trong thư mục đó, gõ `sh start.sh`.
+| | Điện thoại / trình duyệt | Máy tính |
+|---|---|---|
+| Cài đặt | không cần, mở link | tải về, bấm đúp |
+| Xem tin, lọc, lưu, gửi tin cho AI | có | có |
+| Quét tin | GitHub tự quét, mỗi lượt cách nhau khoảng 30–60 phút | máy bạn tự quét, 20 phút một lần |
+| Nhờ ChatGPT lên ý tưởng, mở tab Claude | không | có |
+| Thêm nguồn tin, đổi cách chấm điểm | không | có |
+
+## Dùng trên điện thoại
+
+Mở **https://nongducmanhbc.github.io/blanche-news-radar/** hoặc quét mã:
+
+<img src="docs/app-qr.png" width="180" alt="Mã QR mở bản điện thoại"> <img src="docs/phone.png" width="260" alt="Blanche Radar trên điện thoại">
+
+Cài như một app:
+
+- **Android (Chrome):** bấm ⋮ → **Thêm vào màn hình chính**.
+- **iPhone (Safari):** bấm nút **Chia sẻ** → **Thêm vào MH chính**.
+
+App tự cập nhật, mất mạng vẫn xem được tin đã tải. Tin đã lưu và cài đặt chỉ nằm trên điện thoại của bạn. Link này mở được cả trên máy tính.
+
+## Cài trên máy tính (hoặc chuyển sang máy khác)
+
+### Windows
+
+1. **[Tải file ZIP](https://github.com/nongducmanhbc/blanche-news-radar/archive/refs/heads/main.zip)**.
+2. Chuột phải vào file vừa tải → **Extract All** (Giải nén tất cả).
+3. Mở thư mục vừa giải nén, bấm đúp **`start.cmd`**. Nếu Windows hiện "Windows protected your PC", bấm **More info → Run anyway**.
+
+Máy chưa có Node.js thì lần đầu `start.cmd` tự tải bản chính thức từ nodejs.org (khoảng 90 MB) vào thư mục `.node`, không cài gì vào Windows.
+
+### macOS / Linux
+
+Cài [Node.js](https://nodejs.org) bản 20 trở lên, tải và giải nén [file ZIP](https://github.com/nongducmanhbc/blanche-news-radar/archive/refs/heads/main.zip), mở Terminal trong thư mục đó rồi gõ `sh start.sh`.
+
+### Sau khi mở
 
 Trang tự mở ở http://127.0.0.1:4710. Lần đầu đợi khoảng 10 giây để radar quét xong.
+
+**Mang thiết lập từ máy cũ sang:** chép file `config.local.json` (và thư mục `data/` nếu muốn giữ tin, ý tưởng) vào thư mục mới. Trong `config.local.json` có đường dẫn thư mục của máy cũ, máy mới khác thì sửa lại.
 
 **Tắt:** đóng cửa sổ "Blanche Radar" dưới thanh tác vụ (Windows), hoặc nhấn Ctrl+C (macOS / Linux).
 
@@ -93,15 +126,27 @@ node radar.mjs digest --branch asia                nhánh Đông Á
 node radar.mjs digest --branch world --channel de  nhánh Thế giới, tin hợp kênh Đức
 ```
 
+### Dựng bản điện thoại của riêng bạn
+
+1. Fork repo này, sửa `sources.json` theo ý bạn.
+2. Vào **Settings → Pages**, chọn Source là **GitHub Actions**.
+3. Vào tab **Actions**, bật workflow **app** rồi bấm **Run workflow**.
+
+App của bạn nằm ở `https://<tên>.github.io/blanche-news-radar/`. Nhớ đổi `phoneApp` trong `config.json` và vẽ lại mã QR. GitHub tự tắt lịch quét nếu repo không có thay đổi nào trong 60 ngày; khi đó vào tab Actions bấm **Enable workflow**.
+
+Thử trên máy: `npm run app`, kết quả nằm trong thư mục `dist/`.
+
 ## Dữ liệu và quyền riêng tư
 
-- Radar chỉ chạy trên máy bạn (127.0.0.1). Mọi dữ liệu nằm trong thư mục `data/`, không gửi về cho tác giả.
+- **Bản máy tính** chỉ chạy trên máy bạn (127.0.0.1). Mọi dữ liệu nằm trong thư mục `data/`, không gửi về cho tác giả.
 - Radar kết nối ra ngoài để đọc các nguồn tin. Khi bạn bật "Dịch tiếng Việt", tiêu đề tin được gửi tới Google Translate. Khi bạn bấm "Nhờ ChatGPT", các sự kiện và tên video đã làm được gửi tới ChatGPT.
+- **Bản điện thoại** là trang công khai trên GitHub Pages: chỉ có tiêu đề, link, tên báo và điểm. Không có đoạn tóm tắt của báo, không có thiết lập hay danh sách video của ai.
 - Tin bài thuộc về các báo. Radar chỉ giữ tiêu đề, đoạn tóm tắt và link trên máy bạn. Hãy tôn trọng bản quyền và điều khoản của từng nguồn khi làm video.
 
 ## Gặp lỗi?
 
-- **Không mở được trang:** kiểm tra Node.js bằng lệnh `node --version`, phải từ 20 trở lên.
+- **Không mở được trang:** hãy chắc là đã giải nén file ZIP trước khi bấm `start.cmd`. Trên macOS / Linux, gõ `node --version`, phải từ 20 trở lên.
+- **Điện thoại báo "Quét … giờ trước" màu vàng:** lịch quét trên GitHub đang trễ, đợi lượt sau.
 - **Cổng 4710 bị chiếm:** tạo `config.local.json` với nội dung `{ "port": 4720 }`.
 - **Một vài nguồn báo đỏ:** có báo chặn đọc tự động theo từng lúc, các nguồn khác vẫn chạy.
 

@@ -3,6 +3,7 @@
   "refreshMinutes": 20,
   "keepDays": 7,
   "translateTo": "vi",
+  "phoneApp": "https://nongducmanhbc.github.io/blanche-news-radar/",
   "done": [],
   "channels": {
     "jp": { "label": "Kênh Nhật", "lang": "tiếng Nhật", "audience": "người Nhật" },

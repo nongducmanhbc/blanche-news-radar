@@ -1,4 +1,6 @@
-data/
+/data/
+/dist/
+/.node/
 node_modules/
 *.tmp
 *.log

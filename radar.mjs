@@ -26,7 +26,8 @@ function readJson(name) {
   try { return JSON.parse(fs.readFileSync(path.join(DIR, name), 'utf8').replace(/^\uFEFF/, '')); }
   catch (e) { throw new Error(`Không đọc được ${name}: ${e.message}`); }
 }
-export const config = mergeConfig(readJson('config.json'), fs.existsSync(path.join(DIR, 'config.local.json')) ? readJson('config.local.json') : {});
+// NEWS_RADAR_NO_LOCAL: bỏ qua thiết lập riêng (dùng khi dựng trang công khai)
+export const config = mergeConfig(readJson('config.json'), !process.env.NEWS_RADAR_NO_LOCAL && fs.existsSync(path.join(DIR, 'config.local.json')) ? readJson('config.local.json') : {});
 export const sources = readJson('sources.json').sources;
 
 // ---------- tiện ích chữ
@@ -272,7 +273,7 @@ export async function refresh(log = () => {}) {
 // ---------- video đã làm (để báo trùng)
 // tên thư mục video (bỏ số) → chủ đề, cho những tên mà bộ từ điển không tự nhận ra; khai trong config.local.json
 const SLUG_HINTS = config.slugHints || {};
-const BROAD = new Set(['crimea', 'kyiv', 'energy', 'casualties', 'china', 'nato', 'refinery', 'peace_talks', 'zelensky', 'putin', 'trump',
+export const BROAD = new Set(['crimea', 'kyiv', 'energy', 'casualties', 'china', 'nato', 'refinery', 'peace_talks', 'zelensky', 'putin', 'trump',
   'japan', 'taiwan', 'north_korea', 'korea_south', 'jp_pm', 'jp_diet', 'us_jp', 'jp_partners', 'us_pol', 'summit', 'markets', 'de_gov', 'eu', 'germany']);
 // khóa rộng: chỉ tính như một từ thường khi ghép tin (nếu không, mọi tin "Nhật + Trung" sẽ dồn thành một cụm)
 const LIGHT = new Set(['japan', 'china', 'taiwan', 'korea_south', 'jp_pm', 'jp_diet', 'us_jp', 'jp_partners', 'us_pol', 'summit', 'markets', 'eu', 'germany', 'de_gov', 'nato', 'iran']);

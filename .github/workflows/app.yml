@@ -1,0 +1,45 @@
+# Quét tin theo lịch, dựng bản điện thoại rồi đưa lên GitHub Pages.
+# Repo fork muốn dùng: bật Pages (Settings → Pages → Source: GitHub Actions) và bật workflow này ở tab Actions.
+name: app
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # tin 7 ngày qua và các câu đã dịch được giữ lại giữa các lượt quét
+      - uses: actions/cache@v6
+        with:
+          path: data
+          key: radar-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: radar-
+      - run: node build-app.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

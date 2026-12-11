@@ -5,6 +5,8 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { DIR, DATA, config, sources, refresh, stories, digest, status, doneVideos, SIDE_VI, SIDE_SHORT, BRANCHES, ALL_TOPICS, branchCats, branchOf } from './radar.mjs';
 import { matchVideos, ideaSections, videoIndex } from './videos.mjs';
+import { makeTranslator } from './translate.mjs';
+import { packDone } from './phone.mjs';
 import { openUri, openBrowser, revealFile } from './platform.mjs';
 
 const PORT = Number(process.env.NEWS_RADAR_PORT || config.port || 4710);
@@ -23,37 +25,8 @@ const log = (...a) => { const line = [new Date().toLocaleTimeString('vi-VN'), ..
 process.on('uncaughtExceptionMonitor', (e) => writeLog(e.stack || String(e)));
 
 // ---------- dịch tiêu đề (Google Translate công khai, chỉ gửi tiêu đề tin), có bộ nhớ đệm
-const TR_FILE = path.join(DATA, `tr-${config.translateTo || 'vi'}.json`);
-let trCache = {};
-try { trCache = JSON.parse(fs.readFileSync(TR_FILE, 'utf8')); } catch {}
-let trDirty = false;
-setInterval(() => { if (trDirty) { fs.writeFileSync(TR_FILE, JSON.stringify(trCache)); trDirty = false; } }, 5000).unref();
-
-async function gtx(text) {
-  const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${config.translateTo || 'vi'}&dt=t&q=${encodeURIComponent(text)}`;
-  const r = await fetch(u, { signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const j = await r.json();
-  return j[0].map((seg) => seg[0]).join('');
-}
-async function translate(texts) {
-  const todo = [...new Set(texts.filter((t) => t && !(t in trCache)))];
-  // gom thành từng lô ~3500 ký tự, mỗi dòng một tiêu đề
-  for (let i = 0; i < todo.length;) {
-    const batch = [];
-    let len = 0;
-    while (i < todo.length && len + todo[i].length < 3500 && batch.length < 40) { batch.push(todo[i]); len += todo[i].length + 1; i++; }
-    try {
-      const out = (await gtx(batch.map((t) => t.replace(/\n/g, ' ')).join('\n'))).split('\n');
-      if (out.length === batch.length) batch.forEach((t, k) => { trCache[t] = out[k].trim(); });
-      else for (const t of batch) trCache[t] = (await gtx(t)).trim();
-      trDirty = true;
-    } catch (e) { log('Dịch lỗi:', e.message); break; }
-  }
-  const map = {};
-  for (const t of texts) if (t in trCache) map[t] = trCache[t];
-  return map;
-}
+const { translate, save: saveTr } = makeTranslator({ file: path.join(DATA, `tr-${config.translateTo || 'vi'}.json`), lang: config.translateTo || 'vi', log });
+setInterval(saveTr, 5000).unref();
 
 // ---------- ý tưởng video qua ChatGPT (codex CLI, dùng gói ChatGPT của bạn, không tốn token Claude)
 const jobs = new Map();
@@ -301,6 +274,15 @@ ${digest(list, list.length)}
       if (!f) return json(res, { error: 'không có file' }, 404);
       revealFile(f);
       return json(res, { ok: true });
+    }
+    // bản điện thoại: link và mã "video đã làm" để dán sang điện thoại (mã không gửi đi đâu)
+    if (url.pathname === '/api/phone') {
+      const done = doneVideos();
+      return json(res, { url: config.phoneApp || '', count: done.length, code: done.length ? packDone(done) : '' });
+    }
+    if (url.pathname === '/app-qr.png') {
+      res.writeHead(200, { 'Content-Type': 'image/png' });
+      return res.end(fs.readFileSync(path.join(DIR, 'docs', 'app-qr.png')));
     }
     if (url.pathname === '/health') { res.writeHead(200); return res.end('ok'); }
     res.writeHead(404); res.end('not found');
